@@ -1,0 +1,43 @@
+<project name="MbrsDotNetGenerator" default="build">
+    <property file="build.properties"/>
+
+    <path id="plugin-libs">
+        <fileset dir="lib" includes="*.jar"/>
+    </path>
+    <path id="magicdraw-libs">
+        <fileset dir="${MAGICDRAW_HOME}/lib" includes="**/*.jar"/>
+    </path>
+    <path id="all-libs">
+        <path refid="plugin-libs"/>
+        <path refid="magicdraw-libs"/>
+    </path>
+
+    <target name="clean">
+        <delete dir="bin"/>
+        <delete dir="test-bin"/>
+        <delete dir="dist"/>
+    </target>
+
+    <target name="compile">
+        <mkdir dir="bin"/>
+        <javac source="1.8" target="1.8" encoding="UTF-8" debug="yes" destdir="bin" srcdir="src" classpathref="all-libs"/>
+    </target>
+
+    <target name="build" depends="compile">
+        <mkdir dir="dist"/>
+        <jar destfile="dist/mbrs-dotnet-generator.jar" basedir="bin"/>
+    </target>
+
+    <target name="deploy" depends="build">
+        <mkdir dir="${MAGICDRAW_HOME}/plugins/mbrs-dotnet-generator"/>
+        <copy file="dist/mbrs-dotnet-generator.jar" todir="${MAGICDRAW_HOME}/plugins/mbrs-dotnet-generator"/>
+        <copy file="resources/plugin.xml" todir="${MAGICDRAW_HOME}/plugins/mbrs-dotnet-generator"/>
+        <copy file="resources/ProjectOptions.xml" todir="${MAGICDRAW_HOME}/plugins/mbrs-dotnet-generator"/>
+        <copy todir="${MAGICDRAW_HOME}/plugins/mbrs-dotnet-generator">
+            <fileset dir="lib" includes="*.jar"/>
+        </copy>
+        <copy todir="${MAGICDRAW_HOME}/plugins/mbrs-dotnet-generator/templates">
+            <fileset dir="resources/templates" includes="**/*"/>
+        </copy>
+    </target>
+</project>

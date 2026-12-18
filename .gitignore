@@ -1,0 +1,12 @@
+bin/
+test-bin/
+dist/
+.tools/
+verification/generated-*/
+verification/*.log
+*.class
+*.jar
+.idea/
+*.iml
+.vs/
+obj/
