@@ -2,20 +2,27 @@ package mbrs;
 
 import com.nomagic.actions.NMAction;
 import com.nomagic.magicdraw.actions.ActionsConfiguratorsManager;
-import mbrs.generator.GeneratorRegistry;
-import mbrs.generator.GeneratorSettings;
+import com.nomagic.magicdraw.actions.MDAction;
 
-import java.io.File;
+import javax.swing.JOptionPane;
+import java.awt.event.ActionEvent;
 
 public class MbrsPlugin extends com.nomagic.magicdraw.plugins.Plugin {
-    public static final GeneratorSettings SETTINGS = new GeneratorSettings();
 
     @Override
     public void init() {
-        String templateRoot = getDescriptor().getPluginDirectory().getPath() + File.separator + "templates";
-        GeneratorRegistry.configure(SETTINGS, templateRoot);
+        MDAction generatePlaceholder = new MDAction(
+                "", "Generate .NET Application", null, null) {
+            @Override
+            public void actionPerformed(ActionEvent event) {
+                JOptionPane.showMessageDialog(null,
+                        "MBRS .NET Generator is loaded. " +
+                                "Generation will be implemented in the next steps.");
+            }
+        };
+
         ActionsConfiguratorsManager.getInstance().addMainMenuConfigurator(
-                new MainMenuConfigurator(new NMAction[]{new GenerateAction("Generate .NET Application")}));
+                new MainMenuConfigurator(new NMAction[]{generatePlaceholder}));
     }
 
     @Override
